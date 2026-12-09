@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090212-81C3-BojicThreeTermCyclicUnipotentOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following local valuation and order formula hold for every cyclic three-term rule with distinct offsets and every primary factor specified below?\n\nWrite $G=X^a+X^b+X^c$ and let $g$ be its class in $R=\\mathbb F_2[X]/(f^{2^m})$. There is a unique semisimple part $u$ of $g$ in $R$. For every polynomial $v\\in\\mathbb F_2[X]$ with $g=u(1+[v])$, where $[v]$ is the class of $v$ in $R$, the following holds for every $j\\in\\mathbb N$.\n\n$$\nj\\le \\min(r,2^m)\n\\quad\\Longleftrightarrow\\quad j\\le 2^m\\ \\text{and}\\ f^j\\mid v.\n$$\n\nThe multiplicative order of $1+[v]$ is\n\n$$\n\\min\\{2^k\\mid k\\in\\mathbb N,\\ 2^m\\le r\\,2^k\\}.\n$$\n\nTo specify $r$, let $s$ be the largest power of two dividing all three offsets, and let $\\zeta$ be the class of $X$ in $\\mathbb F_2[X]/(f)$. Divide each offset by $s$. If one or three of the resulting offsets are odd, set $r=s$. If exactly two are odd, write them as $A<D$ and write $E$ for the even offset. Set $d=2^{\\nu_2(D-A)}$. When $E>0$, set $b_0=2^{\\nu_2(E)}$, where $\\nu_2(t)$ for $t>0$ is the exponent of two in $t$.\n\n$$\nr=\n\\begin{cases}\ns, & \\zeta^{D-A}\\ne 1,\\\\\nsd, & \\zeta^{D-A}=1,\\ E=0,\\\\\ns\\min(d,b_0), & \\zeta^{D-A}=1,\\ E>0,\\ d\\ne b_0,\\\\\nsd, & \\zeta^{D-A}=1,\\ E>0,\\ d=b_0,\\ \\zeta^A\\ne\\zeta^E,\\\\\ns(d+1), & \\zeta^{D-A}=1,\\ E>0,\\ d=b_0,\\ \\zeta^A=\\zeta^E.\n\\end{cases}\n$$",
+          "title": "Bojić’s question on local unipotent orders for three distinct offsets on a cycle",
+          "value": "The formula determines the exact power of two contributed by each primary factor where the cyclic trinomial acts invertibly. It identifies when the lowest positive Taylor terms cancel and raise the valuation."
+        },
+        "zh": {
+          "statement": "对于下述循环图上任意三个不同偏移的三项规则及每个满足条件的主因子，以下局部赋值和阶的公式是否成立？\n\n记 $G=X^a+X^b+X^c$，令 $g$ 为它在 $R=\\mathbb F_2[X]/(f^{2^m})$ 中的像。$g$ 在 $R$ 中有唯一的半单部分 $u$。对每个满足 $g=u(1+[v])$ 的多项式 $v\\in\\mathbb F_2[X]$，其中 $[v]$ 表示 $v$ 在 $R$ 中的像，下式对每个 $j\\in\\mathbb N$ 成立。\n\n$$\nj\\le \\min(r,2^m)\n\\quad\\Longleftrightarrow\\quad j\\le 2^m\\ \\land\\ f^j\\mid v.\n$$\n\n$1+[v]$ 的乘法阶为\n\n$$\n\\min\\{2^k\\mid k\\in\\mathbb N,\\ 2^m\\le r\\,2^k\\}.\n$$\n\n令 $s$ 为同时整除三个偏移的最大二次幂，令 $\\zeta$ 为 $X$ 在 $\\mathbb F_2[X]/(f)$ 中的像。将每个偏移除以 $s$。若所得偏移中有一个或三个奇数，令 $r=s$。若恰有两个奇数，记为 $A<D$，并将偶数偏移记为 $E$。设 $d=2^{\\nu_2(D-A)}$。当 $E>0$ 时，设 $b_0=2^{\\nu_2(E)}$，其中 $\\nu_2(t)$ 表示正整数 $t$ 的因数 $2$ 的指数。\n\n$$\nr=\n\\begin{cases}\ns, & \\zeta^{D-A}\\ne 1,\\\\\nsd, & \\zeta^{D-A}=1,\\ E=0,\\\\\ns\\min(d,b_0), & \\zeta^{D-A}=1,\\ E>0,\\ d\\ne b_0,\\\\\nsd, & \\zeta^{D-A}=1,\\ E>0,\\ d=b_0,\\ \\zeta^A\\ne\\zeta^E,\\\\\ns(d+1), & \\zeta^{D-A}=1,\\ E>0,\\ d=b_0,\\ \\zeta^A=\\zeta^E.\n\\end{cases}\n$$",
+          "title": "Bojić 关于循环图上三个不同偏移所给规则的局部幺幂阶问题",
+          "value": "该公式给出循环三项规则在每个可逆主分量上贡献的精确二次幂阶，并判定最低正次数的泰勒项何时抵消而使赋值增大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ana Bojić"
+        ],
+        "locator": "§11, p. 33, first open direction, cyclic-graph clause beginning “which of its structural features (the valuation argument of Lemma 8.10, in particular) extend to other F₂-linear three-term rules on Cₙ”.",
+        "path": "README.md",
+        "prior_credit": "Ana Bojić established the local decomposition in Theorem 8.8, the Rule 150 valuation in Lemma 8.10, and the Rule 150 order formulas in Theorems 8.11 and 8.12. The explicit degree formula for three distinct cyclic offsets is the formulation in the cited TrureTuring development.",
+        "revision": "2200f37aa318b1adda1eb2bd7de8f6b13b1c5bfa",
+        "sha256": "3fda79999d2fd6d2e999c2b20d9ee4cd24e85f4a5004d4ad486c99f26d2f9db5"
+      },
+      "state": "preparing",
+      "target_digest": "6835920988146731635b318d405475f749bd761fa5b7dfd98b1bc34a383fd62d"
+    }
+  }
 }
