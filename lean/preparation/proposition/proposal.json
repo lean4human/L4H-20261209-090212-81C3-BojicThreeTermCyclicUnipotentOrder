@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q,m\\in\\mathbb N$ with $q$ odd, and put $N=2^m q$. The three offsets $a,b,c$ are pairwise distinct elements of $\\{0,\\ldots,N-1\\}$.",
+      "id": "cycle-offsets",
+      "lean_fragment": "∀ (q m a b c : ℕ) (f : BojicCyclic.P),\n    Odd q →\n    a < 2 ^ m * q → b < 2 ^ m * q → c < 2 ^ m * q →\n    a ≠ b → a ≠ c → b ≠ c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f\\in\\mathbb F_2[X]$ be monic and irreducible, with $f\\mid X^q-1$ and $f\\nmid G$. Thus $g$ is a unit in the primary quotient $R$.",
+      "id": "primary-factor",
+      "lean_fragment": "f.Monic → Irreducible f → f ∣ cyclePolynomial q → ¬ f ∣ trinomial a b c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $G=X^a+X^b+X^c$ and let $g$ be its class in $R=\\mathbb F_2[X]/(f^{2^m})$.",
+      "id": "trinomial-class",
+      "lean_fragment": "let g := project (f ^ (2 ^ m)) (trinomial a b c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A semisimple part of $g$ is a unit $u\\in R$ of odd multiplicative order such that $g=u(1+\\nu)$ for a nilpotent $\\nu$ in the kernel of reduction $R\\to\\mathbb F_2[X]/(f)$.",
+      "id": "semisimple-part-definition",
+      "lean_fragment": "  IsUnit u ∧ Odd (orderOf u) ∧\n    ∃ ν : BojicCyclic.Local f m, BojicCyclic.reduce f m ν = 0 ∧ IsNilpotent ν ∧\n      g = u * (1 + ν)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To specify $r$, let $s$ be the largest power of two dividing all three offsets, and let $\\zeta$ be the class of $X$ in $\\mathbb F_2[X]/(f)$. Divide each offset by $s$. If one or three of the resulting offsets are odd, set $r=s$.",
+      "id": "dyadic-normalization",
+      "lean_fragment": "  let s := 2 ^ (a.gcd (b.gcd c)).factorization 2\n  let A := a / s\n  let B := b / s\n  let C := c / s\n  if Odd A ∧ Odd B ∧ Even C then twoOddDegree f s A B C\n  else if Odd A ∧ Odd C ∧ Even B then twoOddDegree f s A C B\n  else if Odd B ∧ Odd C ∧ Even A then twoOddDegree f s B C A\n  else s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If exactly two are odd, write them as $A<D$ and write $E$ for the even offset. Set $d=2^{\\nu_2(D-A)}$. When $E>0$, set $b_0=2^{\\nu_2(E)}$, where $\\nu_2(t)$ for $t>0$ is the exponent of two in $t$.",
+      "id": "two-odd-offsets",
+      "lean_fragment": "    let A := min a b\n    let D := max a b\n    let d := 2 ^ (D - A).factorization 2\n    let b₀ := 2 ^ c.factorization 2\n    let ζ := AdjoinRoot.root f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r=\n\\begin{cases}\ns, & \\zeta^{D-A}\\ne 1,\\\\\nsd, & \\zeta^{D-A}=1,\\ E=0,\\\\\ns\\min(d,b_0), & \\zeta^{D-A}=1,\\ E>0,\\ d\\ne b_0,\\\\\nsd, & \\zeta^{D-A}=1,\\ E>0,\\ d=b_0,\\ \\zeta^A\\ne\\zeta^E,\\\\\ns(d+1), & \\zeta^{D-A}=1,\\ E>0,\\ d=b_0,\\ \\zeta^A=\\zeta^E.\n\\end{cases}",
+      "id": "two-odd-piecewise-degree",
+      "lean_fragment": "    if ζ ^ (D - A) ≠ 1 then s\n    else if c = 0 then s * d\n    else if d ≠ b₀ then s * min d b₀\n    else if ζ ^ A ≠ ζ ^ c then s * d\n    else s * (d + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a unique semisimple part $u$ of $g$ in $R$.",
+      "id": "semisimple-existence-uniqueness",
+      "lean_fragment": "    (∃! u : Local f m, IsSemisimplePart (f := f) (m := m) g u) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every polynomial $v\\in\\mathbb F_2[X]$ with $g=u(1+[v])$, where $[v]$ is the class of $v$ in $R$,",
+      "id": "every-polynomial-lift",
+      "lean_fragment": "      ∀ (u : Local f m) (v : BojicCyclic.P),\n        IsSemisimplePart (f := f) (m := m) g u →\n        g = u * (1 + project (f ^ (2 ^ m)) v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "j\\le \\min(r,2^m)\n\\quad\\Longleftrightarrow\\quad j\\le 2^m\\ \\text{and}\\ f^j\\mid v.",
+      "id": "truncated-valuation",
+      "lean_fragment": "        (∀ j : ℕ, j ≤ min r (2 ^ m) ↔ j ≤ 2 ^ m ∧ f ^ j ∣ v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The multiplicative order of $1+[v]$ is\n\n$$\n\\min\\{2^k\\mid k\\in\\mathbb N,\\ 2^m\\le r\\,2^k\\}.\n$$",
+      "id": "least-dyadic-order",
+      "lean_fragment": "          IsLeast {p : ℕ | (∃ k : ℕ, p = 2 ^ k) ∧ 2 ^ m ≤ r * p}\n            (orderOf (1 + project (f ^ (2 ^ m)) v))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2200f37aa318b1adda1eb2bd7de8f6b13b1c5bfa",
+  "reading": {
+    "en": {
+      "contribution": "The target gives unique local semisimple decomposition and an explicit first positive Taylor degree for every distinct-offset trinomial at each eligible factor. It converts the degree to capped divisibility for every lift and the exact least dyadic order, including equal-depth cancellation.",
+      "credit": "Ana Bojić proposed the cyclic extension in §11 and established the local decomposition and the Rule 150 valuation and orders in Theorem 8.8, Lemma 8.10 and Theorems 8.11–8.12. TrureTuring formulated the explicit case split and proved the frozen cyclic statement in piecewise_trinomial_interface.",
+      "motivation": "Bojić asks which features of the Rule 150 valuation and local unipotent order extend to other three-term rules on a cycle. A local formula explains the exact order contributed by a primary factor on which the trinomial acts invertibly.",
+      "statement": "Does the following local valuation and order formula hold for every cyclic three-term rule with distinct offsets and every primary factor specified below?\n\nWrite $G=X^a+X^b+X^c$ and let $g$ be its class in $R=\\mathbb F_2[X]/(f^{2^m})$. There is a unique semisimple part $u$ of $g$ in $R$. For every polynomial $v\\in\\mathbb F_2[X]$ with $g=u(1+[v])$, where $[v]$ is the class of $v$ in $R$, the following holds for every $j\\in\\mathbb N$.\n\n$$\nj\\le \\min(r,2^m)\n\\quad\\Longleftrightarrow\\quad j\\le 2^m\\ \\text{and}\\ f^j\\mid v.\n$$\n\nThe multiplicative order of $1+[v]$ is\n\n$$\n\\min\\{2^k\\mid k\\in\\mathbb N,\\ 2^m\\le r\\,2^k\\}.\n$$\n\nTo specify $r$, let $s$ be the largest power of two dividing all three offsets, and let $\\zeta$ be the class of $X$ in $\\mathbb F_2[X]/(f)$. Divide each offset by $s$. If one or three of the resulting offsets are odd, set $r=s$. If exactly two are odd, write them as $A<D$ and write $E$ for the even offset. Set $d=2^{\\nu_2(D-A)}$. When $E>0$, set $b_0=2^{\\nu_2(E)}$, where $\\nu_2(t)$ for $t>0$ is the exponent of two in $t$.\n\n$$\nr=\n\\begin{cases}\ns, & \\zeta^{D-A}\\ne 1,\\\\\nsd, & \\zeta^{D-A}=1,\\ E=0,\\\\\ns\\min(d,b_0), & \\zeta^{D-A}=1,\\ E>0,\\ d\\ne b_0,\\\\\nsd, & \\zeta^{D-A}=1,\\ E>0,\\ d=b_0,\\ \\zeta^A\\ne\\zeta^E,\\\\\ns(d+1), & \\zeta^{D-A}=1,\\ E>0,\\ d=b_0,\\ \\zeta^A=\\zeta^E.\n\\end{cases}\n$$",
+      "title": "Bojić’s question on local unipotent orders for three distinct offsets on a cycle"
+    },
+    "zh": {
+      "contribution": "目标对任意三个不同偏移和每个合格主因子给出唯一的局部半单部分，按分段公式确定首个非零正次数泰勒项，并刻画所有多项式代表元的截断赋值和最小二次幂阶。",
+      "credit": "Ana Bojić 提出循环图推广方向，证明局部半单—幺幂分解以及规则 150 的局部赋值和阶。TrureTuring 给出显式分段公式并在固定提交的 piecewise_trinomial_interface 中证明冻结命题。",
+      "motivation": "Bojić 在第 11 节询问规则 150 的局部赋值和幺幂阶论证如何推广到循环图上的其他三项规则。局部公式可以确定三项式在每个可逆主分量上贡献的精确幺幂阶。",
+      "statement": "对于下述循环图上任意三个不同偏移的三项规则及每个满足条件的主因子，以下局部赋值和阶的公式是否成立？\n\n记 $G=X^a+X^b+X^c$，令 $g$ 为它在 $R=\\mathbb F_2[X]/(f^{2^m})$ 中的像。$g$ 在 $R$ 中有唯一的半单部分 $u$。对每个满足 $g=u(1+[v])$ 的多项式 $v\\in\\mathbb F_2[X]$，其中 $[v]$ 表示 $v$ 在 $R$ 中的像，下式对每个 $j\\in\\mathbb N$ 成立。\n\n$$\nj\\le \\min(r,2^m)\n\\quad\\Longleftrightarrow\\quad j\\le 2^m\\ \\land\\ f^j\\mid v.\n$$\n\n$1+[v]$ 的乘法阶为\n\n$$\n\\min\\{2^k\\mid k\\in\\mathbb N,\\ 2^m\\le r\\,2^k\\}.\n$$\n\n令 $s$ 为同时整除三个偏移的最大二次幂，令 $\\zeta$ 为 $X$ 在 $\\mathbb F_2[X]/(f)$ 中的像。将每个偏移除以 $s$。若所得偏移中有一个或三个奇数，令 $r=s$。若恰有两个奇数，记为 $A<D$，并将偶数偏移记为 $E$。设 $d=2^{\\nu_2(D-A)}$。当 $E>0$ 时，设 $b_0=2^{\\nu_2(E)}$，其中 $\\nu_2(t)$ 表示正整数 $t$ 的因数 $2$ 的指数。\n\n$$\nr=\n\\begin{cases}\ns, & \\zeta^{D-A}\\ne 1,\\\\\nsd, & \\zeta^{D-A}=1,\\ E=0,\\\\\ns\\min(d,b_0), & \\zeta^{D-A}=1,\\ E>0,\\ d\\ne b_0,\\\\\nsd, & \\zeta^{D-A}=1,\\ E>0,\\ d=b_0,\\ \\zeta^A\\ne\\zeta^E,\\\\\ns(d+1), & \\zeta^{D-A}=1,\\ E>0,\\ d=b_0,\\ \\zeta^A=\\zeta^E.\n\\end{cases}\n$$",
+      "title": "Bojić 关于循环图上三个不同偏移所给规则的局部幺幂阶问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090212-81C3-BojicThreeTermCyclicUnipotentOrder",
+  "review_scope": {
+    "boundary_cases": "The target permits m = 0, q = 1, offset zero, X + 1, and all equal-depth branches. It includes j = 0, caps valuations at 2^m, and yields order one whenever the cap is reached. Three distinct offsets entail N ≥ 3.",
+    "correspondence": {
+      "conclusion": "The target asserts exactly one semisimple part. For every compatible polynomial lift, it gives the two-way capped divisibility criterion for all natural j and the least admissible power-of-two order.",
+      "correspondence": "The primary factor, unit predicate, residue root, all five two-odd degree branches, and the quantifiers in both conjuncts correspond to the cited README and Lean fragments.",
+      "definitions": "Polynomial (ZMod 2), the primary quotient, the residue root and reduction, the odd-order semisimple part, and the scaled case definition of the Taylor degree match the frozen manuscript.",
+      "hypotheses": "The target takes q odd, m arbitrary, three distinct offsets below 2^m q, and a monic irreducible f dividing X^q − 1 with f not dividing the trinomial.",
+      "reviewer": "site-review-fF5MPR_WympTLZrue6AslUZIrkeJLgfRwXO_7wstdLQ",
+      "scope": "The result covers the local unit factors of cyclic rules with three distinct offsets. The paper also poses an extension to other finite graphs and separate dynamical questions.",
+      "source_statement": "Bojić, arXiv:2611.33216v1, §11, p. 33, first direction, cyclic three-term clause referring to Lemma 8.10 and Theorem 8.12. The frozen manuscript records the explicit distinct-offset formulation from TrureTuring."
+    },
+    "dependencies": "Proposition 8.2 and Theorem 8.4 give the primary rings. Definition 8.7 and Theorem 8.8 give the local factorization. Lemma 8.10 and Theorems 8.11–8.12 give the Rule 150 background. The fixed TrureTuring declaration uses a residue Taylor expansion, Frobenius scaling and exact local order.",
+    "domains": "The offset, thickness, divisibility and order indices are natural numbers. The coefficients are in F₂, f and v are polynomials, and g and u are elements of the quotient by f^(2^m). The degree branching uses the residue field F₂[X]/(f).",
+    "nonvacuity": "For q = 1, m = 2, f = X + 1 and offsets (0,1,2), G is a unit. With u = 1 and v = X + X² the valuation is one and the unipotent order is four. At N = 8, f = X + 1 and offsets (1,5,4), cancellation raises degree four to five.",
+    "preparer": "site-publication-2200f37aa318b1adda1eb2bd7de8f6b13b1c5bfa",
+    "reviewer": "site-review-fF5MPR_WympTLZrue6AslUZIrkeJLgfRwXO_7wstdLQ",
+    "source_sha256": "3fda79999d2fd6d2e999c2b20d9ee4cd24e85f4a5004d4ad486c99f26d2f9db5",
+    "target_digest": "6835920988146731635b318d405475f749bd761fa5b7dfd98b1bc34a383fd62d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ana Bojić"
+    ],
+    "locator": "§11, p. 33, first open direction, cyclic-graph clause beginning “which of its structural features (the valuation argument of Lemma 8.10, in particular) extend to other F₂-linear three-term rules on Cₙ”.",
+    "path": "README.md",
+    "prior_credit": "Ana Bojić established the local decomposition in Theorem 8.8, the Rule 150 valuation in Lemma 8.10, and the Rule 150 order formulas in Theorems 8.11 and 8.12. The explicit degree formula for three distinct cyclic offsets is the formulation in the cited TrureTuring development.",
+    "revision": "2200f37aa318b1adda1eb2bd7de8f6b13b1c5bfa",
+    "sha256": "3fda79999d2fd6d2e999c2b20d9ee4cd24e85f4a5004d4ad486c99f26d2f9db5"
+  },
+  "source_digest": "3fda79999d2fd6d2e999c2b20d9ee4cd24e85f4a5004d4ad486c99f26d2f9db5",
+  "sources": {
+    "README.md": {
+      "sha256": "3fda79999d2fd6d2e999c2b20d9ee4cd24e85f4a5004d4ad486c99f26d2f9db5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\nabbrev BojicCyclic.P := Polynomial (ZMod 2)\n\nabbrev BojicCyclic.Mod (f : BojicCyclic.P) := BojicCyclic.P ⧸ Ideal.span {f}\n\ndef BojicCyclic.project (f : BojicCyclic.P) : BojicCyclic.P →+* BojicCyclic.Mod f :=\n  Ideal.Quotient.mk _\n\ndef BojicCyclic.cyclePolynomial (q : ℕ) : BojicCyclic.P := X ^ q - 1\n\ndef BojicCyclic.trinomial (a b c : ℕ) : BojicCyclic.P := X ^ a + X ^ b + X ^ c\n\nabbrev BojicCyclic.Local (f : BojicCyclic.P) (m : ℕ) := BojicCyclic.Mod (f ^ (2 ^ m))\n\ndef BojicCyclic.reduce (f : BojicCyclic.P) (m : ℕ) :\n    BojicCyclic.Local f m →+* BojicCyclic.Mod f :=\n  Ideal.Quotient.factor\n    (Ideal.span_singleton_le_span_singleton.mpr (dvd_pow_self f (by positivity)))\n\n/-- The odd-order unit in the local semisimple–unipotent decomposition. -/\ndef BojicCyclic.IsSemisimplePart {f : BojicCyclic.P} {m : ℕ}\n    (g u : BojicCyclic.Local f m) : Prop :=\n  IsUnit u ∧ Odd (orderOf u) ∧\n    ∃ ν : BojicCyclic.Local f m, BojicCyclic.reduce f m ν = 0 ∧ IsNilpotent ν ∧\n      g = u * (1 + ν)\n\nprivate noncomputable def twoOddDegree (f : BojicCyclic.P) (s a b c : ℕ) : ℕ := by\n  classical\n  exact\n    let A := min a b\n    let D := max a b\n    let d := 2 ^ (D - A).factorization 2\n    let b₀ := 2 ^ c.factorization 2\n    let ζ := AdjoinRoot.root f\n    if ζ ^ (D - A) ≠ 1 then s\n    else if c = 0 then s * d\n    else if d ≠ b₀ then s * min d b₀\n    else if ζ ^ A ≠ ζ ^ c then s * d\n    else s * (d + 1)\n\n/-- The proposed first positive Taylor degree, with the common dyadic factor restored. -/\nnoncomputable def BojicCyclic.degree (f : BojicCyclic.P) (a b c : ℕ) : ℕ :=\n  let s := 2 ^ (a.gcd (b.gcd c)).factorization 2\n  let A := a / s\n  let B := b / s\n  let C := c / s\n  if Odd A ∧ Odd B ∧ Even C then twoOddDegree f s A B C\n  else if Odd A ∧ Odd C ∧ Even B then twoOddDegree f s A C B\n  else if Odd B ∧ Odd C ∧ Even A then twoOddDegree f s B C A\n  else s\n\nopen BojicCyclic\n\n/-- Bojić's §11 direction for cyclic rules with three distinct offsets. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (q m a b c : ℕ) (f : BojicCyclic.P),\n    Odd q →\n    a < 2 ^ m * q → b < 2 ^ m * q → c < 2 ^ m * q →\n    a ≠ b → a ≠ c → b ≠ c →\n    f.Monic → Irreducible f → f ∣ cyclePolynomial q → ¬ f ∣ trinomial a b c →\n    let g := project (f ^ (2 ^ m)) (trinomial a b c)\n    let r := BojicCyclic.degree f a b c\n    (∃! u : Local f m, IsSemisimplePart (f := f) (m := m) g u) ∧\n      ∀ (u : Local f m) (v : BojicCyclic.P),\n        IsSemisimplePart (f := f) (m := m) g u →\n        g = u * (1 + project (f ^ (2 ^ m)) v) →\n        (∀ j : ℕ, j ≤ min r (2 ^ m) ↔ j ≤ 2 ^ m ∧ f ^ j ∣ v) ∧\n          IsLeast {p : ℕ | (∃ k : ℕ, p = 2 ^ k) ∧ 2 ^ m ≤ r * p}\n            (orderOf (1 + project (f ^ (2 ^ m)) v))\n",
+    "state": "preparing",
+    "target_digest": "6835920988146731635b318d405475f749bd761fa5b7dfd98b1bc34a383fd62d"
+  },
+  "target_id": "proposition"
+}
