@@ -24,6 +24,30 @@
           "value": "该公式给出循环三项规则在每个可逆主分量上贡献的精确二次幂阶，并判定最低正次数的泰勒项何时抵消而使赋值增大。"
         }
       },
+      "review": {
+        "boundary_cases": "The target permits m = 0, q = 1, offset zero, X + 1, and all equal-depth branches. It includes j = 0, caps valuations at 2^m, and yields order one whenever the cap is reached. Three distinct offsets entail N ≥ 3.",
+        "correspondence": {
+          "conclusion": "The target asserts exactly one semisimple part. For every compatible polynomial lift, it gives the two-way capped divisibility criterion for all natural j and the least admissible power-of-two order.",
+          "correspondence": "The primary factor, unit predicate, residue root, all five two-odd degree branches, and the quantifiers in both conjuncts correspond to the cited README and Lean fragments.",
+          "definitions": "Polynomial (ZMod 2), the primary quotient, the residue root and reduction, the odd-order semisimple part, and the scaled case definition of the Taylor degree match the frozen manuscript.",
+          "hypotheses": "The target takes q odd, m arbitrary, three distinct offsets below 2^m q, and a monic irreducible f dividing X^q − 1 with f not dividing the trinomial.",
+          "reviewer": "site-review-fF5MPR_WympTLZrue6AslUZIrkeJLgfRwXO_7wstdLQ",
+          "scope": "The result covers the local unit factors of cyclic rules with three distinct offsets. The paper also poses an extension to other finite graphs and separate dynamical questions.",
+          "source_statement": "Bojić, arXiv:2611.33216v1, §11, p. 33, first direction, cyclic three-term clause referring to Lemma 8.10 and Theorem 8.12. The frozen manuscript records the explicit distinct-offset formulation from TrureTuring."
+        },
+        "dependencies": "Proposition 8.2 and Theorem 8.4 give the primary rings. Definition 8.7 and Theorem 8.8 give the local factorization. Lemma 8.10 and Theorems 8.11–8.12 give the Rule 150 background. The fixed TrureTuring declaration uses a residue Taylor expansion, Frobenius scaling and exact local order.",
+        "domains": "The offset, thickness, divisibility and order indices are natural numbers. The coefficients are in F₂, f and v are polynomials, and g and u are elements of the quotient by f^(2^m). The degree branching uses the residue field F₂[X]/(f).",
+        "evidence": {
+          "audit_sha256": "064f3e9ef00e09c4cd6bb4b7e479590ad916c8e594d67af093bd491d1a804bf8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5967e84bb070da4cc364a632e8e6809a2b13cb807c331906995ebc23f1af8d70"
+        },
+        "nonvacuity": "For q = 1, m = 2, f = X + 1 and offsets (0,1,2), G is a unit. With u = 1 and v = X + X² the valuation is one and the unipotent order is four. At N = 8, f = X + 1 and offsets (1,5,4), cancellation raises degree four to five.",
+        "preparer": "site-publication-2200f37aa318b1adda1eb2bd7de8f6b13b1c5bfa",
+        "reviewer": "site-review-fF5MPR_WympTLZrue6AslUZIrkeJLgfRwXO_7wstdLQ",
+        "source_sha256": "3fda79999d2fd6d2e999c2b20d9ee4cd24e85f4a5004d4ad486c99f26d2f9db5",
+        "target_digest": "6835920988146731635b318d405475f749bd761fa5b7dfd98b1bc34a383fd62d"
+      },
       "source": {
         "authors": [
           "Ana Bojić"
@@ -34,7 +58,7 @@
         "revision": "2200f37aa318b1adda1eb2bd7de8f6b13b1c5bfa",
         "sha256": "3fda79999d2fd6d2e999c2b20d9ee4cd24e85f4a5004d4ad486c99f26d2f9db5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6835920988146731635b318d405475f749bd761fa5b7dfd98b1bc34a383fd62d"
     }
   }
