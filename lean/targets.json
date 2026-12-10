@@ -31,11 +31,11 @@
         "locator": "§11, p. 33, first open direction, cyclic-graph clause beginning “which of its structural features (the valuation argument of Lemma 8.10, in particular) extend to other F₂-linear three-term rules on Cₙ”.",
         "path": "README.md",
         "prior_credit": "Ana Bojić established the local decomposition in Theorem 8.8, the Rule 150 valuation in Lemma 8.10, and the Rule 150 order formulas in Theorems 8.11 and 8.12. The explicit degree formula for three distinct cyclic offsets is the formulation in the cited TrureTuring development.",
-        "revision": "2200f37aa318b1adda1eb2bd7de8f6b13b1c5bfa",
-        "sha256": "3fda79999d2fd6d2e999c2b20d9ee4cd24e85f4a5004d4ad486c99f26d2f9db5"
+        "revision": "b5b648731ddd8b35a0714ffb4dae6069bea56844",
+        "sha256": "bb1eeb7b635008ec1dde1b85b71798b1c55be44591c9e15e8ad7ecdcc0b78d46"
       },
       "state": "preparing",
-      "target_digest": "6835920988146731635b318d405475f749bd761fa5b7dfd98b1bc34a383fd62d"
+      "target_digest": "eeb784335ddf10a7dd270eb94c8a74b086769723d9f1bd286404543b34ccc541"
     }
   }
 }
