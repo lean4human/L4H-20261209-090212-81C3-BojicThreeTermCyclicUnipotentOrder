@@ -6,16 +6,16 @@ abbrev BojicCyclic.P := Polynomial (ZMod 2)
 
 abbrev BojicCyclic.Mod (f : BojicCyclic.P) := BojicCyclic.P ⧸ Ideal.span {f}
 
-def BojicCyclic.project (f : BojicCyclic.P) : BojicCyclic.P →+* BojicCyclic.Mod f :=
+noncomputable def BojicCyclic.project (f : BojicCyclic.P) : BojicCyclic.P →+* BojicCyclic.Mod f :=
   Ideal.Quotient.mk _
 
-def BojicCyclic.cyclePolynomial (q : ℕ) : BojicCyclic.P := X ^ q - 1
+noncomputable def BojicCyclic.cyclePolynomial (q : ℕ) : BojicCyclic.P := X ^ q - 1
 
-def BojicCyclic.trinomial (a b c : ℕ) : BojicCyclic.P := X ^ a + X ^ b + X ^ c
+noncomputable def BojicCyclic.trinomial (a b c : ℕ) : BojicCyclic.P := X ^ a + X ^ b + X ^ c
 
 abbrev BojicCyclic.Local (f : BojicCyclic.P) (m : ℕ) := BojicCyclic.Mod (f ^ (2 ^ m))
 
-def BojicCyclic.reduce (f : BojicCyclic.P) (m : ℕ) :
+noncomputable def BojicCyclic.reduce (f : BojicCyclic.P) (m : ℕ) :
     BojicCyclic.Local f m →+* BojicCyclic.Mod f :=
   Ideal.Quotient.factor
     (Ideal.span_singleton_le_span_singleton.mpr (dvd_pow_self f (by positivity)))
