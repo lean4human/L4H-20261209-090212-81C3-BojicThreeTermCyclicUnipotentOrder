@@ -24,6 +24,30 @@
           "value": "该公式给出循环三项规则在每个可逆主分量上贡献的精确二次幂阶，并判定最低正次数的泰勒项何时抵消而使赋值增大。"
         }
       },
+      "review": {
+        "boundary_cases": "The formulation retains zero offsets and thickness one, tests the linear factor when eligible, uses index zero and the thickness endpoint, and treats the zero even offset separately from positive equal-depth cancellation.",
+        "correspondence": {
+          "conclusion": "The positive proposition gives a unique semisimple part, the exact truncated divisibility criterion for every lift and index, and the least power of two that meets the displayed order threshold.",
+          "correspondence": "The Lean definition of degree tests the three placements of the odd pair and the same five ordered conditions as the manuscript. The valuation uses a biconditional, and the order uses membership and minimality.",
+          "definitions": "The binary polynomial ring, the primary quotient, the residue reduction, the odd-order semisimple factor and the degree computed from normalized offsets all have matching definitions in the manuscript and Lean.",
+          "hypotheses": "The cycle has a positive odd part and any natural thickness exponent. All three offsets are distinct and below the cycle length. The selected monic irreducible factor divides the odd-period polynomial and gives a local unit.",
+          "reviewer": "site-review-SJizx76qFRp6iPdfW1pYaPHI_NZ1cgeaBqptVkZNmEE",
+          "scope": "The claim concerns each invertible primary component for the distinct-offset cyclic branch. The other finite graphs, Lyapunov statistic and noninvertible Rule 150 questions have separate loci in the same paragraph.",
+          "source_statement": "Section Eleven on page thirty-three explicitly asks about extending the local valuation structure of Rule 150 to other binary three-term rules on cycles. The frozen manuscript gives the precise distinct-offset cyclic formulation."
+        },
+        "dependencies": "Bojić’s Section Eight supplies the primary quotient, decomposition and Rule 150 model. The frozen target uses Mathlib polynomial and quotient definitions. The fixed TrureTuring declaration supplies the full positive cyclic result.",
+        "domains": "Thickness exponent, odd part, offsets, divisibility indices and order exponents are natural numbers. The factor and lifts are binary polynomials and the decomposition is inside one primary quotient.",
+        "evidence": {
+          "audit_sha256": "110c3790bbaf032d4ed0679e0a6938af2b1b82508245830bee75bd9176dbcf06",
+          "owner_pull_request": 2,
+          "proposal_sha256": "94b4a6b1668aace217699c7d27d30129eb8d548d4ee2e380dd3fc3a69b4e84a7"
+        },
+        "nonvacuity": "The four-site cycle with offsets zero, one and three and the linear factor X plus one meets the hypotheses. Its projected trinomial reduces to one, giving the identity as semisimple factor and the trinomial minus one as a representative of the nilpotent term.",
+        "preparer": "site-publication-b5b648731ddd8b35a0714ffb4dae6069bea56844",
+        "reviewer": "site-review-SJizx76qFRp6iPdfW1pYaPHI_NZ1cgeaBqptVkZNmEE",
+        "source_sha256": "bb1eeb7b635008ec1dde1b85b71798b1c55be44591c9e15e8ad7ecdcc0b78d46",
+        "target_digest": "eeb784335ddf10a7dd270eb94c8a74b086769723d9f1bd286404543b34ccc541"
+      },
       "source": {
         "authors": [
           "Ana Bojić"
@@ -34,7 +58,7 @@
         "revision": "b5b648731ddd8b35a0714ffb4dae6069bea56844",
         "sha256": "bb1eeb7b635008ec1dde1b85b71798b1c55be44591c9e15e8ad7ecdcc0b78d46"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eeb784335ddf10a7dd270eb94c8a74b086769723d9f1bd286404543b34ccc541"
     }
   }
